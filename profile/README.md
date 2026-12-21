@@ -8,8 +8,7 @@
 <i>Demons don't bite. They lend.</i></p>
 
 USURA is a third-person action game set in a sunlit city that is falling into ruin. Debts are real there, and demons collect them.
-Everything is made in-house: the clothes are cut and sewn in code, every weapon matches the outfit, and each fighter has a single bright
-colour of their own.
+Clothes are cut and sewn in code, weapons match the outfit, and each fighter has a single bright color of their own.
 
 ## Repositories
 
@@ -35,7 +34,7 @@ Every repository is private while the game is in development.
 ![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&labelColor=101719&logo=githubactions&logoColor=white)
 
 - **Godot 4** with GDScript for the game and its workshops: toon shading, outlines and a sky computed in shaders.
-- **Blender driven by Python** for characters, clothing and weapons, so every model is text in git and rebuilds in seconds.
+- **Blender driven by Python** for characters, clothing and weapons, so changing a color or a proportion means editing a script and rebuilding.
 - **Rust and Tauri** for the launcher; **Nakama** for accounts, store and matchmaking.
 
 ## Status
@@ -47,14 +46,14 @@ Nothing is public or for sale yet.
 
 <!-- stats:start -->
 
-![commits: 727](https://img.shields.io/badge/commits-727-FF7A2E?style=flat-square&labelColor=101719) ![last 30 days: 727 commits](https://img.shields.io/badge/last%2030%20days-727%20commits-FF7A2E?style=flat-square&labelColor=101719) ![branches delivered: 320](https://img.shields.io/badge/branches%20delivered-320-FF7A2E?style=flat-square&labelColor=101719) ![files: 2,208](https://img.shields.io/badge/files-2,208-FF7A2E?style=flat-square&labelColor=101719) ![repositories: 8](https://img.shields.io/badge/repositories-8-FF7A2E?style=flat-square&labelColor=101719)
+![commits: 734](https://img.shields.io/badge/commits-734-FF7A2E?style=flat-square&labelColor=101719) ![last 30 days: 734 commits](https://img.shields.io/badge/last%2030%20days-734%20commits-FF7A2E?style=flat-square&labelColor=101719) ![branches delivered: 324](https://img.shields.io/badge/branches%20delivered-324-FF7A2E?style=flat-square&labelColor=101719) ![files: 2,216](https://img.shields.io/badge/files-2,216-FF7A2E?style=flat-square&labelColor=101719) ![repositories: 8](https://img.shields.io/badge/repositories-8-FF7A2E?style=flat-square&labelColor=101719)
 
 <img src="https://raw.githubusercontent.com/Project-Usura/.github/main/profile/activity.svg" alt="Commits per week across all repositories" width="820">
 
 | Repository | Commits | Last 30 days | Branches delivered | Files | Languages | Last change |
 |---|--:|--:|--:|--:|---|---|
-| usura-game | 360 | 360 | 151 | 1,434 | GDScript 54%, Python 39%, GDShader 6% | 2026-12-21 |
-| usura-handbook | 278 | 278 | 147 | 146 | Python 41%, JavaScript 34%, HTML 24% | 2026-12-21 |
+| usura-game | 365 | 365 | 154 | 1,435 | GDScript 53%, Python 40%, GDShader 6% | 2026-12-21 |
+| usura-handbook | 280 | 280 | 148 | 153 | Python 41%, JavaScript 34%, HTML 24% | 2026-12-21 |
 | usura-clothing | 21 | 21 | 4 | 380 | GDScript 83%, JavaScript 8%, GDShader 6% | 2026-12-21 |
 | usura-mapping | 28 | 28 | 6 | 96 | GDScript 85%, GDShader 12%, JavaScript 3% | 2026-12-21 |
 | usura-animation | 11 | 11 | 1 | 87 | GDScript 91%, JavaScript 8%, C 1% | 2026-12-19 |
@@ -62,10 +61,10 @@ Nothing is public or for sale yet.
 | usura-backend | 3 | 3 | 1 | 10 | JavaScript 100% | 2026-12-19 |
 | usura-web | 3 | 3 | 1 | 10 | JavaScript 100% | 2026-12-19 |
 
-<sub>Default branches only. A delivered branch is a merge into the default branch. Updated daily; last run 2026-12-21 19:27 UTC.</sub>
+<sub>Default branches only. A delivered branch is a merge into the default branch. Last updated 2026-12-21 19:43 UTC.</sub>
 
 <!-- stats:end -->
 
 ---
 
-<p align="center"><sub>USURA is an original work. Its name, characters, art and code belong to Project Usura.</sub></p>
+<p align="center"><sub>© Project Usura</sub></p>

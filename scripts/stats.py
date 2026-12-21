@@ -179,7 +179,7 @@ def block(stats, now):
     lines += [
         "",
         f"<sub>Default branches only. A delivered branch is a merge into the default branch. "
-        f"Updated daily; last run {now:%Y-%m-%d %H:%M} UTC.</sub>",
+        f"Last updated {now:%Y-%m-%d %H:%M} UTC.</sub>",
         "",
         END,
     ]

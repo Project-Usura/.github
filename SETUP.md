@@ -12,7 +12,7 @@ No commit messages, file names, branch names, people or e-mails.
 1. Open: https://github.com/settings/personal-access-tokens/new
    (your account Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token)
 2. Fill in:
-   - Token name ......... ORG_STATS_TOKEN (Project-Usura/.github stats)
+   - Token name ......... ORG_STATS_TOKEN (.github stats)
    - Resource owner ..... Project-Usura   (the organization, NOT your user)
    - Expiration ......... 1 year (or what you prefer; write down when it expires)
    - Repository access .. All repositories
