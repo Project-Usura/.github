@@ -66,8 +66,8 @@ def stitch_path(cx, top, bottom, width, stem, inset, cut):
     return f"M{left},{t} L{left},{yb} A{r},{r} 0 0 0 {right},{yb} L{right},{t}"
 
 
-def mark(size=512, detail=True, bg=True, pad=0.0):
-    """Variant A, the chosen one. Returns inner SVG markup in a size x size box."""
+def variant_a_sewn(size=512, detail=True, bg=True, pad=0.0):
+    """Variant A, a U sewn from two cloths. Discarded for a harsher mark. Returns inner SVG markup in a size x size box."""
     s = size / 512
     cx, top, bottom, width, stem, cut = 256, 92 + pad, 420 - pad, 316 - 2 * pad, 100 - pad * 0.3, 34
     gap = 7
@@ -100,6 +100,92 @@ def mark(size=512, detail=True, bg=True, pad=0.0):
             )
     inner = "".join(parts)
     return f'<g transform="scale({s})">{inner}</g>'
+
+
+import math
+import random
+
+
+def _rough(points, amp, seed, step=5.0):
+    """Resamples a closed polyline every `step` px and pushes each point along
+    its normal by smooth noise, like ink that bit into rough paper."""
+    rnd = random.Random(seed)
+    res = []
+    n = len(points)
+    for i in range(n):
+        (x0, y0), (x1, y1) = points[i], points[(i + 1) % n]
+        seg = math.hypot(x1 - x0, y1 - y0)
+        k = max(1, int(seg / step))
+        for j in range(k):
+            t = j / k
+            res.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t))
+    m = len(res)
+    # smooth noise: random walk, low-passed, wrapped
+    raw = [rnd.uniform(-1, 1) for _ in range(m)]
+    sm = [sum(raw[(i + d) % m] for d in range(-2, 3)) / 5 for i in range(m)]
+    out = []
+    for i in range(m):
+        xa, ya = res[i - 1]
+        xb, yb = res[(i + 1) % m]
+        nx, ny = yb - ya, -(xb - xa)
+        L = math.hypot(nx, ny) or 1
+        spike = rnd.random() < 0.03
+        d = sm[i] * amp + (rnd.uniform(1.2, 2.0) * amp if spike else 0)
+        out.append((res[i][0] + nx / L * d, res[i][1] + ny / L * d))
+    return out
+
+
+def _arc(cx, cy, r, a0, a1, n=48):
+    return [(cx + r * math.cos(a0 + (a1 - a0) * i / n), cy + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+
+
+def blade_u():
+    """Outline of the mark: a U whose stems end in tips that point outward and
+    up, and whose bowl ends in a spur, as one closed polygon in a 512 box."""
+    cx, yb = 256, 270          # bowl centre
+    ro, ri = 150, 60           # outer and inner radius
+    top = 78
+    L, R = cx - ro, cx + ro
+    pts = [(L - 20, top - 6), (L + 2, top + 46), (L, yb)]
+    pts += _arc(cx, yb, ro, math.pi, math.pi / 2 + 0.10, 24)
+    pts += [(cx + 4, yb + ro + 30)]
+    pts += _arc(cx, yb, ro, math.pi / 2 - 0.04, 0, 24)
+    pts += [(R - 2, top + 46), (R + 20, top - 6), (cx + ri, top + 50)]
+    pts += _arc(cx, yb, ri, 0, math.pi, 32)
+    pts += [(cx - ri, top + 50)]
+    return pts
+
+
+def poly_d(pts):
+    return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + " Z"
+
+
+def mark(size=512, detail=True, bg=True, pad=0.0):
+    """The chosen mark: a harsh red U on ink with one clean slash through it."""
+    s = size / 512
+    pts = blade_u()
+    d = poly_d(_rough(pts, 3.2 if detail else 1.6, seed=7, step=5 if detail else 9))
+    # slash: a line from upper right to lower left; the lower piece slides along it
+    a = (440, 150)
+    b = (72, 420)
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy)
+    ux, uy = dx / L, dy / L
+    nx, ny = -uy, ux  # normal pointing to the lower-right side
+    far = 2000
+    upper = f"M{a[0] - ux*far:.0f},{a[1] - uy*far:.0f} L{b[0] + ux*far:.0f},{b[1] + uy*far:.0f} L{b[0] + ux*far - nx*far:.0f},{b[1] + uy*far - ny*far:.0f} L{a[0] - ux*far - nx*far:.0f},{a[1] - uy*far - ny*far:.0f} Z"
+    lower = f"M{a[0] - ux*far:.0f},{a[1] - uy*far:.0f} L{b[0] + ux*far:.0f},{b[1] + uy*far:.0f} L{b[0] + ux*far + nx*far:.0f},{b[1] + uy*far + ny*far:.0f} L{a[0] - ux*far + nx*far:.0f},{a[1] - uy*far + ny*far:.0f} Z"
+    gap = 7 if detail else 10
+    shift = (-ux * 10 + nx * gap, -uy * 10 + ny * gap)
+    parts = []
+    if bg:
+        parts.append(f'<rect width="512" height="512" fill="{INK}"/>')
+    parts.append(f'<defs><clipPath id="up"><path d="{upper}"/></clipPath><clipPath id="lo"><path d="{lower}"/></clipPath></defs>')
+    # the U sits slightly up so the slid piece stays centred
+    g = 'transform="translate(-4,-6)"'
+    parts.append(f'<g {g}><path d="{d}" fill="{BRAND}" clip-path="url(#up)"/>')
+    parts.append(f'<g transform="translate({shift[0]:.1f},{shift[1]:.1f})"><path d="{d}" fill="{BRAND}" clip-path="url(#lo)"/></g></g>')
+    return f'<g transform="scale({s})">{"".join(parts)}</g>'
 
 
 def variant_b():
@@ -178,7 +264,7 @@ def main():
     if a.variants:
         alt = OUT / "variants"
         alt.mkdir(exist_ok=True)
-        for name, body in (("b-diamond", variant_b()), ("c-wordmark", variant_c(a.fonts))):
+        for name, body in (("a-sewn", variant_a_sewn()), ("b-diamond", variant_b()), ("c-wordmark", variant_c(a.fonts))):
             t = svg(512, 512, body)
             (alt / f"usura-{name}.svg").write_text(t, encoding="utf-8")
             render(t, alt / f"usura-{name}-500.png", 500)

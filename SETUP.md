@@ -50,6 +50,6 @@ GH_TOKEN=<token with read access> python scripts/stats.py
 
 ## Brand files
 
-`brand/` holds the logo (`usura-mark.svg`), the organization avatar (500 × 500), the favicon (64 × 64) and the social
+`brand/` holds the logo (`usura-mark.svg`, a slashed red U on ink), the organization avatar (500 × 500), the favicon (64 × 64) and the social
 preview (1280 × 640). `brand/build.py` rebuilds them; it needs `fonttools`, `resvg-py` and the OFL fonts Metal Mania and
 Chakra Petch. `brand/variants/` keeps the discarded variants.
