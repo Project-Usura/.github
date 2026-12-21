@@ -1,0 +1,55 @@
+name: Organization stats
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # every day, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: org-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the token
+        id: token
+        env:
+          ORG_STATS_TOKEN: ${{ secrets.ORG_STATS_TOKEN }}
+        run: |
+          if [ -z "$ORG_STATS_TOKEN" ]; then
+            echo "::warning::ORG_STATS_TOKEN is not set, so the private repositories cannot be read. See SETUP.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.token.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate statistics and chart
+        if: steps.token.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.ORG_STATS_TOKEN }}
+        run: python scripts/stats.py
+
+      - name: Commit if something changed
+        if: steps.token.outputs.ready == 'true'
+        run: |
+          if git diff --quiet -- profile; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/README.md profile/activity.svg
+          git commit -m "chore(stats): daily refresh"
+          git push
