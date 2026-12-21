@@ -46,14 +46,14 @@ Nothing is public or for sale yet.
 
 <!-- stats:start -->
 
-![commits: 734](https://img.shields.io/badge/commits-734-FF7A2E?style=flat-square&labelColor=101719) ![last 30 days: 734 commits](https://img.shields.io/badge/last%2030%20days-734%20commits-FF7A2E?style=flat-square&labelColor=101719) ![branches delivered: 324](https://img.shields.io/badge/branches%20delivered-324-FF7A2E?style=flat-square&labelColor=101719) ![files: 2,216](https://img.shields.io/badge/files-2,216-FF7A2E?style=flat-square&labelColor=101719) ![repositories: 8](https://img.shields.io/badge/repositories-8-FF7A2E?style=flat-square&labelColor=101719)
+![commits: 736](https://img.shields.io/badge/commits-736-FF7A2E?style=flat-square&labelColor=101719) ![last 30 days: 736 commits](https://img.shields.io/badge/last%2030%20days-736%20commits-FF7A2E?style=flat-square&labelColor=101719) ![branches delivered: 325](https://img.shields.io/badge/branches%20delivered-325-FF7A2E?style=flat-square&labelColor=101719) ![files: 2,216](https://img.shields.io/badge/files-2,216-FF7A2E?style=flat-square&labelColor=101719) ![repositories: 8](https://img.shields.io/badge/repositories-8-FF7A2E?style=flat-square&labelColor=101719)
 
 <img src="https://raw.githubusercontent.com/Project-Usura/.github/main/profile/activity.svg" alt="Commits per week across all repositories" width="820">
 
 | Repository | Commits | Last 30 days | Branches delivered | Files | Languages | Last change |
 |---|--:|--:|--:|--:|---|---|
 | usura-game | 365 | 365 | 154 | 1,435 | GDScript 53%, Python 40%, GDShader 6% | 2026-12-21 |
-| usura-handbook | 280 | 280 | 148 | 153 | Python 41%, JavaScript 34%, HTML 24% | 2026-12-21 |
+| usura-handbook | 282 | 282 | 149 | 153 | Python 41%, JavaScript 34%, HTML 24% | 2026-12-21 |
 | usura-clothing | 21 | 21 | 4 | 380 | GDScript 83%, JavaScript 8%, GDShader 6% | 2026-12-21 |
 | usura-mapping | 28 | 28 | 6 | 96 | GDScript 85%, GDShader 12%, JavaScript 3% | 2026-12-21 |
 | usura-animation | 11 | 11 | 1 | 87 | GDScript 91%, JavaScript 8%, C 1% | 2026-12-19 |
@@ -61,7 +61,7 @@ Nothing is public or for sale yet.
 | usura-backend | 3 | 3 | 1 | 10 | JavaScript 100% | 2026-12-19 |
 | usura-web | 3 | 3 | 1 | 10 | JavaScript 100% | 2026-12-19 |
 
-<sub>Default branches only. A delivered branch is a merge into the default branch. Last updated 2026-12-21 19:43 UTC.</sub>
+<sub>Default branches only. A delivered branch is a merge into the default branch. Last updated 2026-12-21 19:50 UTC.</sub>
 
 <!-- stats:end -->
 
